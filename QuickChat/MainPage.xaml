@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:QuickChat.ViewModels"
+             xmlns:models="clr-namespace:QuickChat.Models"
+             x:Class="QuickChat.MainPage"
+             x:DataType="viewmodels:MainViewModel">
+             
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="{AppThemeBinding Light=#E3F2FD, Dark=#05101A}" Offset="0.0" />
+            <GradientStop Color="{AppThemeBinding Light=#BBDEFB, Dark=#0B1C2E}" Offset="0.5" />
+            <GradientStop Color="{AppThemeBinding Light=#B3E5FC, Dark=#002B4A}" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="20" MaximumWidthRequest="600" HorizontalOptions="Center">
+            
+            <!-- Header -->
+            <VerticalStackLayout Spacing="8" Margin="0, 25, 0, 10">
+                <Label Text="QuickChat" 
+                       FontSize="42" 
+                       FontAttributes="Bold" 
+                       HorizontalOptions="Center" 
+                       TextColor="{AppThemeBinding Light=#0277BD, Dark=#4FC3F7}">
+                    <Label.Shadow>
+                        <Shadow Brush="{AppThemeBinding Light=#B3E5FC, Dark=#01579B}" Offset="0,4" Radius="10" Opacity="0.8"/>
+                    </Label.Shadow>
+                </Label>
+                <Label Text="Send WhatsApp messages instantly without saving numbers." 
+                       FontSize="16" 
+                       HorizontalOptions="Center" 
+                       HorizontalTextAlignment="Center"
+                       TextColor="{AppThemeBinding Light=#455A64, Dark=#B0BEC5}" />
+            </VerticalStackLayout>
+
+            <!-- Main Input Card -->
+            <Border StrokeThickness="1" Padding="25">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20" />
+                </Border.StrokeShape>
+                <Border.Stroke>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="{AppThemeBinding Light=#81D4FA, Dark=#0277BD}" Offset="0.0"/>
+                        <GradientStop Color="{AppThemeBinding Light=#E1F5FE, Dark=#01579B}" Offset="1.0"/>
+                    </LinearGradientBrush>
+                </Border.Stroke>
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="{AppThemeBinding Light=#FFFFFF, Dark=#13293D}" Offset="0.0"/>
+                        <GradientStop Color="{AppThemeBinding Light=#F0F8FF, Dark=#0F2030}" Offset="1.0"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Border.Shadow>
+                    <Shadow Brush="{AppThemeBinding Light=#81D4FA, Dark=#000000}" Offset="0,8" Radius="15" Opacity="0.3"/>
+                </Border.Shadow>
+                
+                <VerticalStackLayout Spacing="18">
+                    
+                    <Label Text="Phone Number" 
+                           FontSize="14" 
+                           FontAttributes="Bold" 
+                           TextColor="{AppThemeBinding Light=#0277BD, Dark=#81D4FA}"/>
+                    
+                    <Grid ColumnDefinitions="Auto, *">
+                        <Border Grid.Column="0" 
+                                StrokeThickness="1"
+                                Margin="0,0,12,0"
+                                Padding="10,0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <Border.Stroke>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="{AppThemeBinding Light=#B3E5FC, Dark=#0288D1}" Offset="0.0"/>
+                                    <GradientStop Color="{AppThemeBinding Light=#E1F5FE, Dark=#01579B}" Offset="1.0"/>
+                                </LinearGradientBrush>
+                            </Border.Stroke>
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="{AppThemeBinding Light=#F5FBFF, Dark=#0B1C2E}" Offset="0.0"/>
+                                    <GradientStop Color="{AppThemeBinding Light=#EBF5FB, Dark=#05101A}" Offset="1.0"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Entry Text="{Binding CountryCode}" 
+                                   Keyboard="Telephone" 
+                                   WidthRequest="65" 
+                                   HorizontalTextAlignment="Center"
+                                   TextColor="{AppThemeBinding Light=#01579B, Dark=#E1F5FE}"
+                                   FontAttributes="Bold"/>
+                        </Border>
+                        
+                        <Border Grid.Column="1" 
+                                StrokeThickness="1">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="12" />
+                            </Border.StrokeShape>
+                            <Border.Stroke>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="{AppThemeBinding Light=#B3E5FC, Dark=#0288D1}" Offset="0.0"/>
+                                    <GradientStop Color="{AppThemeBinding Light=#E1F5FE, Dark=#01579B}" Offset="1.0"/>
+                                </LinearGradientBrush>
+                            </Border.Stroke>
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="{AppThemeBinding Light=#F5FBFF, Dark=#0B1C2E}" Offset="0.0"/>
+                                    <GradientStop Color="{AppThemeBinding Light=#EBF5FB, Dark=#05101A}" Offset="1.0"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Entry Text="{Binding PhoneNumber}" 
+                                   Placeholder="e.g. 1234567890" 
+                                   Keyboard="Telephone"
+                                   TextColor="{AppThemeBinding Light=#01579B, Dark=#E1F5FE}"
+                                   PlaceholderColor="{AppThemeBinding Light=#81D4FA, Dark=#0277BD}"
+                                   FontAttributes="Bold"/>
+                        </Border>
+                    </Grid>
+
+                    <Label Text="Message (Optional)" 
+                           FontSize="14" 
+                           FontAttributes="Bold" 
+                           TextColor="{AppThemeBinding Light=#0277BD, Dark=#81D4FA}"
+                           Margin="0,5,0,0"/>
+                           
+                    <Border StrokeThickness="1">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12" />
+                        </Border.StrokeShape>
+                        <Border.Stroke>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="{AppThemeBinding Light=#B3E5FC, Dark=#0288D1}" Offset="0.0"/>
+                                <GradientStop Color="{AppThemeBinding Light=#E1F5FE, Dark=#01579B}" Offset="1.0"/>
+                            </LinearGradientBrush>
+                        </Border.Stroke>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="{AppThemeBinding Light=#F5FBFF, Dark=#0B1C2E}" Offset="0.0"/>
+                                <GradientStop Color="{AppThemeBinding Light=#EBF5FB, Dark=#05101A}" Offset="1.0"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Editor Text="{Binding CustomMessage}" 
+                                Placeholder="Type a message..." 
+                                HeightRequest="110"
+                                TextColor="{AppThemeBinding Light=#01579B, Dark=#E1F5FE}"
+                                PlaceholderColor="{AppThemeBinding Light=#81D4FA, Dark=#0277BD}"/>
+                    </Border>
+
+                    <Border StrokeThickness="0" Margin="0,15,0,0" HeightRequest="55">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="27" />
+                        </Border.StrokeShape>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="{AppThemeBinding Light=#4FC3F7, Dark=#0288D1}" Offset="0.0"/>
+                                <GradientStop Color="{AppThemeBinding Light=#0288D1, Dark=#01579B}" Offset="1.0"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Border.Shadow>
+                            <Shadow Brush="{AppThemeBinding Light=#0288D1, Dark=#000000}" Opacity="0.5" Offset="0,6" Radius="12"/>
+                        </Border.Shadow>
+                        <Button Text="Open in WhatsApp" 
+                                Command="{Binding OpenWhatsAppCommand}"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                BackgroundColor="Transparent"
+                                CornerRadius="27" />
+                    </Border>
+                    
+                    <Border StrokeThickness="0" Margin="0,10,0,0" HeightRequest="55">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="27" />
+                        </Border.StrokeShape>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="{AppThemeBinding Light=#81D4FA, Dark=#0277BD}" Offset="0.0"/>
+                                <GradientStop Color="{AppThemeBinding Light=#29B6F6, Dark=#01579B}" Offset="1.0"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Border.Shadow>
+                            <Shadow Brush="{AppThemeBinding Light=#0288D1, Dark=#000000}" Opacity="0.5" Offset="0,6" Radius="12"/>
+                        </Border.Shadow>
+                        <Button Text="Saved Messages" 
+                                Command="{Binding NavigateToSavedMessagesCommand}"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                BackgroundColor="Transparent"
+                                CornerRadius="27" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Quick Templates Section -->
+            <Label Text="Quick Templates" 
+                   FontSize="18" 
+                   FontAttributes="Bold" 
+                   TextColor="{AppThemeBinding Light=#0277BD, Dark=#81D4FA}"
+                   Margin="0,10,0,0">
+                <Label.Shadow>
+                    <Shadow Brush="{AppThemeBinding Light=#B3E5FC, Dark=#01579B}" Offset="0,2" Radius="5" Opacity="0.5"/>
+                </Label.Shadow>
+            </Label>
+                   
+            <CollectionView ItemsSource="{Binding QuickTemplates}">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Horizontal" ItemSpacing="12" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:QuickTemplate">
+                        <Border StrokeThickness="1.5"
+                                Padding="18,12">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="22" />
+                            </Border.StrokeShape>
+                            <Border.Stroke>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="{AppThemeBinding Light=#4FC3F7, Dark=#0288D1}" Offset="0.0"/>
+                                    <GradientStop Color="{AppThemeBinding Light=#0288D1, Dark=#01579B}" Offset="1.0"/>
+                                </LinearGradientBrush>
+                            </Border.Stroke>
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="{AppThemeBinding Light=#FFFFFF, Dark=#0D233A}" Offset="0.0"/>
+                                    <GradientStop Color="{AppThemeBinding Light=#E1F5FE, Dark=#05101A}" Offset="1.0"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Border.Shadow>
+                                <Shadow Brush="{AppThemeBinding Light=#81D4FA, Dark=#000000}" Offset="0,4" Radius="8" Opacity="0.2"/>
+                            </Border.Shadow>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:MainViewModel}}, Path=SelectTemplateCommand}" CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <Label Text="{Binding Title}" TextColor="{AppThemeBinding Light=#0277BD, Dark=#81D4FA}" FontAttributes="Bold"/>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Recent Numbers Section -->
+            <Label Text="Recent Numbers" 
+                   FontSize="18" 
+                   FontAttributes="Bold" 
+                   TextColor="{AppThemeBinding Light=#0277BD, Dark=#81D4FA}"
+                   Margin="0,10,0,0">
+                <Label.Shadow>
+                    <Shadow Brush="{AppThemeBinding Light=#B3E5FC, Dark=#01579B}" Offset="0,2" Radius="5" Opacity="0.5"/>
+                </Label.Shadow>
+            </Label>
+
+            <CollectionView ItemsSource="{Binding RecentNumbers}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:RecentNumber">
+                        <Border StrokeThickness="1"
+                                Margin="0,0,0,12"
+                                Padding="15">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="16" />
+                            </Border.StrokeShape>
+                            <Border.Stroke>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="{AppThemeBinding Light=#B3E5FC, Dark=#0288D1}" Offset="0.0"/>
+                                    <GradientStop Color="{AppThemeBinding Light=#E1F5FE, Dark=#01579B}" Offset="1.0"/>
+                                </LinearGradientBrush>
+                            </Border.Stroke>
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Color="{AppThemeBinding Light=#FFFFFF, Dark=#13293D}" Offset="0.0"/>
+                                    <GradientStop Color="{AppThemeBinding Light=#F0F8FF, Dark=#0A1624}" Offset="1.0"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Border.Shadow>
+                                <Shadow Brush="{AppThemeBinding Light=#81D4FA, Dark=#000000}" Offset="0,5" Radius="10" Opacity="0.2"/>
+                            </Border.Shadow>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:MainViewModel}}, Path=SelectRecentNumberCommand}" CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="Auto, *, Auto">
+                                <Border Grid.Column="0" WidthRequest="44" HeightRequest="44" HorizontalOptions="Center" VerticalOptions="Center" StrokeThickness="0">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="22" />
+                                    </Border.StrokeShape>
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="{AppThemeBinding Light=#81D4FA, Dark=#0277BD}" Offset="0.0"/>
+                                            <GradientStop Color="{AppThemeBinding Light=#29B6F6, Dark=#01579B}" Offset="1.0"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <Label Text="📞" HorizontalOptions="Center" VerticalOptions="Center" FontSize="18"/>
+                                </Border>
+                                
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Margin="15,0,0,0">
+                                    <Label Text="{Binding PhoneNumber}" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#01579B, Dark=#E1F5FE}" FontSize="16"/>
+                                    <Label Text="{Binding LastUsed, StringFormat='{0:MMM dd, yyyy}'}" TextColor="{AppThemeBinding Light=#0288D1, Dark=#81D4FA}" FontSize="12"/>
+                                </VerticalStackLayout>
+
+                                <Label Grid.Column="2" Text="❯" TextColor="{AppThemeBinding Light=#0288D1, Dark=#81D4FA}" VerticalOptions="Center" FontAttributes="Bold" FontSize="20"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            
+            <HorizontalStackLayout HorizontalOptions="Center" Margin="0,30,0,30" Spacing="6">
+                <Label Text="Developed by" 
+                       FontSize="13" 
+                       TextColor="{AppThemeBinding Light=#455A64, Dark=#B0BEC5}"/>
+                <Label Text="Tejkiran Kushwaha" 
+                       FontSize="13" 
+                       FontAttributes="Bold"
+                       TextDecorations="Underline"
+                       TextColor="{AppThemeBinding Light=#0277BD, Dark=#4FC3F7}">
+                    <Label.Shadow>
+                        <Shadow Brush="{AppThemeBinding Light=#B3E5FC, Dark=#01579B}" Offset="0,2" Radius="4" Opacity="0.6"/>
+                    </Label.Shadow>
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding OpenLinkedInCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+                   
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

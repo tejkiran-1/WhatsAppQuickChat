@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:QuickChat.ViewModels"
+             xmlns:models="clr-namespace:QuickChat.Models"
+             x:Class="QuickChat.SavedMessagesPage"
+             x:DataType="viewmodels:SavedMessagesViewModel"
+             Title="Saved Messages">
+             
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="{AppThemeBinding Light=#E3F2FD, Dark=#05101A}" Offset="0.0" />
+            <GradientStop Color="{AppThemeBinding Light=#BBDEFB, Dark=#0B1C2E}" Offset="0.5" />
+            <GradientStop Color="{AppThemeBinding Light=#B3E5FC, Dark=#002B4A}" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid RowDefinitions="Auto, *" Padding="20">
+        
+        <!-- Add Message Section -->
+        <Border Grid.Row="0" StrokeThickness="1" Padding="20" Margin="0,0,0,20">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="16" />
+            </Border.StrokeShape>
+            <Border.Stroke>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="{AppThemeBinding Light=#81D4FA, Dark=#0277BD}" Offset="0.0"/>
+                    <GradientStop Color="{AppThemeBinding Light=#E1F5FE, Dark=#01579B}" Offset="1.0"/>
+                </LinearGradientBrush>
+            </Border.Stroke>
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="{AppThemeBinding Light=#FFFFFF, Dark=#13293D}" Offset="0.0"/>
+                    <GradientStop Color="{AppThemeBinding Light=#F0F8FF, Dark=#0F2030}" Offset="1.0"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <Border.Shadow>
+                <Shadow Brush="{AppThemeBinding Light=#81D4FA, Dark=#000000}" Offset="0,6" Radius="12" Opacity="0.3"/>
+            </Border.Shadow>
+            
+            <VerticalStackLayout Spacing="15">
+                <Label Text="Add New Message" 
+                       FontSize="16" 
+                       FontAttributes="Bold" 
+                       TextColor="{AppThemeBinding Light=#0277BD, Dark=#81D4FA}"/>
+                       
+                <Border StrokeThickness="1">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Border.Stroke>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="{AppThemeBinding Light=#B3E5FC, Dark=#0288D1}" Offset="0.0"/>
+                            <GradientStop Color="{AppThemeBinding Light=#E1F5FE, Dark=#01579B}" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Border.Stroke>
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="{AppThemeBinding Light=#F5FBFF, Dark=#0B1C2E}" Offset="0.0"/>
+                            <GradientStop Color="{AppThemeBinding Light=#EBF5FB, Dark=#05101A}" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Editor Text="{Binding NewMessage}" 
+                            Placeholder="Type a message to save..." 
+                            HeightRequest="80"
+                            TextColor="{AppThemeBinding Light=#01579B, Dark=#E1F5FE}"
+                            PlaceholderColor="{AppThemeBinding Light=#81D4FA, Dark=#0277BD}"/>
+                </Border>
+                
+                <Border StrokeThickness="0" HeightRequest="45">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="22" />
+                    </Border.StrokeShape>
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="{AppThemeBinding Light=#4FC3F7, Dark=#0288D1}" Offset="0.0"/>
+                            <GradientStop Color="{AppThemeBinding Light=#0288D1, Dark=#01579B}" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <Border.Shadow>
+                        <Shadow Brush="{AppThemeBinding Light=#0288D1, Dark=#000000}" Opacity="0.5" Offset="0,4" Radius="8"/>
+                    </Border.Shadow>
+                    <Button Text="Save Message" 
+                            Command="{Binding SaveMessageCommand}"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            BackgroundColor="Transparent"
+                            CornerRadius="22" />
+                </Border>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Messages List -->
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Messages}">
+            <CollectionView.EmptyView>
+                <Label Text="No saved messages yet." 
+                       HorizontalOptions="Center" 
+                       VerticalOptions="Center"
+                       TextColor="{AppThemeBinding Light=#455A64, Dark=#B0BEC5}" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:SavedMessage">
+                    <Border StrokeThickness="1"
+                            Margin="0,0,0,12"
+                            Padding="15">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="16" />
+                        </Border.StrokeShape>
+                        <Border.Stroke>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="{AppThemeBinding Light=#B3E5FC, Dark=#0288D1}" Offset="0.0"/>
+                                <GradientStop Color="{AppThemeBinding Light=#E1F5FE, Dark=#01579B}" Offset="1.0"/>
+                            </LinearGradientBrush>
+                        </Border.Stroke>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="{AppThemeBinding Light=#FFFFFF, Dark=#13293D}" Offset="0.0"/>
+                                <GradientStop Color="{AppThemeBinding Light=#F0F8FF, Dark=#0A1624}" Offset="1.0"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Border.Shadow>
+                            <Shadow Brush="{AppThemeBinding Light=#81D4FA, Dark=#000000}" Offset="0,4" Radius="8" Opacity="0.2"/>
+                        </Border.Shadow>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SavedMessagesViewModel}}, Path=SelectMessageCommand}" CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+                        
+                        <Grid ColumnDefinitions="*, Auto">
+                            <Label Grid.Column="0" Text="{Binding Text}" 
+                                   TextColor="{AppThemeBinding Light=#01579B, Dark=#E1F5FE}" 
+                                   FontSize="16"
+                                   LineBreakMode="TailTruncation"
+                                   MaxLines="3"
+                                   VerticalOptions="Center"
+                                   Margin="0,0,10,0"/>
+                            
+                            <HorizontalStackLayout Grid.Column="1" Spacing="15" VerticalOptions="Center">
+                                <Label Text="✏️" FontSize="20" ToolTipProperties.Text="Edit">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SavedMessagesViewModel}}, Path=EditMessageCommand}" CommandParameter="{Binding .}" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                                <Label Text="🗑️" FontSize="20" ToolTipProperties.Text="Delete">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:SavedMessagesViewModel}}, Path=DeleteMessageCommand}" CommandParameter="{Binding .}" />
+                                    </Label.GestureRecognizers>
+                                </Label>
+                            </HorizontalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
